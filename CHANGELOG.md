@@ -1,5 +1,18 @@
 # Changelog
 
+## 3.5.0 - 2026-12-02
+
+Requires `@quonfig/node` 2.3.0, the first release that reads secrets from a workspace's `secrets/`
+directory in the `qf1` format (qfg-8seuf.24). The peer floor moves from `>=2.2.0` to `>=2.3.0` and
+the dev pin from `^2.2.0` to `^2.3.0`. This is a minor release because a runtime floor moved.
+
+- The provider can now serve a secret stored in the `qf1` format, when the process holds the
+  keyset's private key in the environment variable named after the keyset. The provider has no
+  secret-specific code: the SDK decrypts and the provider returns the value as before.
+- A value in the old `decryptWith` format no longer decrypts, the same as in sdk-node 2.3.0. A read
+  of one returns the caller's default with an error, as any other failed read does.
+- No change to the provider's public API or to how reasons and error codes are mapped.
+
 ## 3.4.0 - 2026-11-12
 
 Requires `@quonfig/node` 2.2.0, the first release that reports a malformed value as `PARSE_ERROR`
