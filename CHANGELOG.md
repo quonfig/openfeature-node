@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 4.0.0 - 2026-12-15
 
 Moves to `@quonfig/node` 3.0.0, the parent SDK's new major (qfg-8seuf.29.14). The peer range moves
 from `>=2.3.0` to `>=3.0.0` and the dev pin from `^2.3.0` to `^3.0.0`. The peer stays an open floor,
