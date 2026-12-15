@@ -1,5 +1,22 @@
 # Changelog
 
+## Unreleased
+
+Moves to `@quonfig/node` 3.0.0, the parent SDK's new major (qfg-8seuf.29.14). The peer range moves
+from `>=2.3.0` to `>=3.0.0` and the dev pin from `^2.3.0` to `^3.0.0`. The peer stays an open floor,
+as in every earlier release, so later parent releases install without a provider release.
+
+- **The client type the provider exposes changes.** `QuonfigProvider.getClient()` now returns a
+  `@quonfig/node` 3.x `Quonfig`. Code that uses that escape hatch gets the 3.0.0 behaviour: the
+  `encrypt`, `decrypt`, `generateNewHexKey` and `encryption` exports are gone, and a plain getter
+  called while `init()` is still running returns the default you pass (with one warning per key)
+  instead of throwing. See the `@quonfig/node` 3.0.0 changelog.
+- No change to how the provider resolves flags. It reads through the `*Details` getters, which
+  sdk-node 3.0.0 leaves unchanged (`PROVIDER_NOT_READY` before the first config), so reasons, error
+  codes, variants and flag metadata are the same as in 3.5.0.
+- No provider code changed; the unit, integration and conformance suites pass unchanged against
+  `@quonfig/node` 3.0.0.
+
 ## 3.5.0 - 2026-12-02
 
 Requires `@quonfig/node` 2.3.0, the first release that reads secrets from a workspace's `secrets/`
